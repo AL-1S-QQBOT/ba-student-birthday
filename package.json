@@ -1,0 +1,22 @@
+{
+  "name": "koishi-plugin-ba-student-birthday",
+  "description": "获取学生生日，包括获取当月有哪些学生过生日，指定月份有那些学生过生日以及获取指定学生的生日",
+  "version": "0.0.1",
+  "main": "lib/index.js",
+  "typings": "lib/index.d.ts",
+  "files": [
+    "lib",
+    "dist"
+  ],
+  "license": "MIT",
+  "scripts": {},
+  "keywords": [
+    "chatbot",
+    "koishi",
+    "plugin"
+  ],
+  "devDependencies": {},
+  "peerDependencies": {
+    "koishi": "^4.18.7"
+  }
+}
