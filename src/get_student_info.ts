@@ -1,47 +1,43 @@
 import {Context, Session} from "koishi";
-import {Config} from "./index";
-import {match_student_name} from "./match"
 
-export function get_student_birthday(session: Session, arg: string, student_infos: { [x: string]: any }){
+export function get_student_birthday(session: Session, arg: string, student_infos: []) {
   const student_name = arg
-  const info = student_infos[student_name]
-  if (info) {
-    const message = `📅 **${student_name}** 的生日信息
-          🎂 生日：${info['生日']}
-          📊 年龄：${info['年龄']}
-          📏 身高：${info['身高']}
-          🎨 画师：${info['画师']}
-          📆 实装日期：${info['实装日期']}
-          🏠 回忆大厅：${info['回忆大厅']}`
-    session.send(message)
-    return true
-  } else {
-    return false
+
+  for (const i in student_infos) {
+    let student = student_infos[i]
+    if (student["Name"] == student_name) {
+      const message = `📅 ${student_name}的生日信息\n📊 年龄：${student['Age']}\n🎂 生日：${student['Birthday']}`
+      session.send(message)
+      return true
+    }
   }
+  return false
 }
 
-export function moon_get_student_birthday(session: Session, moon: string, student_infos: { [x: string]: any }){
-  const moon_student_infos = []
-  for (const [name, info] of Object.entries(student_infos)) {
-    if (info['生日'].startsWith(moon)) {
-      moon_student_infos.push({ name, info })
+export function moon_get_student_birthday(session: Session, month: string, student_infos: []) {
+  const month_student_infos = []
+  for (const i in student_infos) {
+    let student = student_infos[i]
+    if (String(student["Birthday"]).startsWith(month)) {
+      console.log(month)
+      month_student_infos.push(student)
     }
   }
 
-  if (moon_student_infos) {
+  if ((month_student_infos).length != 0) {
     /*📅 **本月生日学生（8月）**
     🍰 8月5日 - 星野（16岁）
     🍰 8月12日 - 芹奈（15岁）
     🍰 8月20日 - 日富美（16岁）
     共3位学生本月过生日 🎉*/
-    let message = `*📅 **${moon}生日学生**`
-    for (const student_info of moon_student_infos) {
-      const birthday_string = `🍰 ${student_info['info']['生日']} - ${student_info['name']}（${student_info['info']['年龄']}）`
+    let message = `📅 ${month}生日学生`
+    for (const student of month_student_infos) {
+      const birthday_string = `🍰 ${student["Birthday"]} - ${student["Name"]}（${student["Age"]}）`
       message += '\n' + birthday_string
     }
-    message += '\n' + `共${moon_student_infos.length}位学生本月过生日 🎉`
+    message += '\n' + `共${month_student_infos.length}位学生本月过生日 🎉`
     session.send(message)
   } else {
-    session.send(`未找到符合要求的学生生日`)
+    session.send(`未找到符合要求的学生生日，请输入正确的日期`)
   }
 }
